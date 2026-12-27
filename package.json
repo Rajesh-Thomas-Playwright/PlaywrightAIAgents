@@ -1,0 +1,10 @@
+{
+  "name": "playwright-ttacart-tests",
+  "private": true,
+  "scripts": {
+    "test": "playwright test tests/ttacart-checkout.spec.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
+  }
+}
