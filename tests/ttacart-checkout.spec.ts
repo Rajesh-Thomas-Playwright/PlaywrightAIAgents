@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { expect, test } from '@playwright/test';
 import {
@@ -11,10 +11,14 @@ import {
   type CheckoutDetails
 } from './pages/ttacart.pages';
 
-const envFile = readFileSync(resolve(process.cwd(), '.env'), 'utf8');
+const envFilePath = resolve(process.cwd(), '.env');
+const envFile = existsSync(envFilePath) ? readFileSync(envFilePath, 'utf8') : '';
 function getEnvValue(name: string): string {
+  const environmentValue = process.env[name];
+  if (environmentValue) return environmentValue;
+
   const line = envFile.split(/\r?\n/).find((entry) => entry.trim().startsWith(`${name}=`));
-  if (!line) throw new Error(`Missing ${name} in the workspace .env file`);
+  if (!line) throw new Error(`Missing ${name}; set it in the environment or workspace .env file`);
   return line.trim().slice(name.length + 1).trim().replace(/^(['"])(.*)\1$/, '$2');
 }
 
